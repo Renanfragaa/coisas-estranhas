@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stranger Things Fan Page - Welcome to Hawkins">
+  <title>Stranger Things | Fan Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+ 
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap');
+
+    body {
+      font-family: 'Courier New', monospace;
+    }
+    .title-font {
+      font-family: 'Impact', sans-serif;
+      letter-spacing: 4px;
+      text-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
+    }
+    .season-card, .character-card, .gallery-item, .song-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .character-card:hover, .gallery-item:hover, .song-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 30px -10px rgba(220, 38, 38, 0.4);
+      border-color: rgba(239, 68, 68, 0.8);
+    }
+    .character-card img, .gallery-item img {
+      transition: transform 0.5s ease;
+    }
+    .character-card:hover img, .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Modal */
+    .modal {
+      animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* NAVBAR EM UMA ÚNICA LINHA */
+    nav {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 1.75rem;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Fundo estilizado Hero */
+    .hero-bg {
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(9,9,11,1)), 
+                  url('https://i.pinimg.com/1200x/6f/7a/6c/6f7a6c821e4042f37209621665d54b26.jpg') no-repeat center center/cover;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white selection:bg-red-600 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="bg-zinc-950/80 backdrop-blur-md py-4 sticky top-0 z-50 border-b border-red-900/40 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fas fa-bolt text-red-600 text-3xl animate-pulse"></i>
+        <h1 class="title-font text-3xl md:text-4xl tracking-widest text-red-600">STRANGER THINGS</h1>
+      </div>
+     
+      <nav class="text-base md:text-lg font-medium">
+        <a href="#sobre" class="hover:text-red-500 transition">Sobre</a>
+        <a href="#personagens" class="hover:text-red-500 transition">Personagens</a>
+        <a href="#favoritos" class="hover:text-red-500 transition">Favoritos</a>
+        <a href="#temporadas" class="hover:text-red-500 transition">Temporadas</a>
+        <a href="#trilha" class="hover:text-red-500 transition">Trilha Sonora</a>
+        <a href="#galeria" class="hover:text-red-500 transition">Galeria</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-bg h-[90vh] flex items-center justify-center text-center relative px-6">
+    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-black/60"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <span class="bg-red-600/20 border border-red-600 text-red-500 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-widest inline-block mb-6 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+        Mundo Invertido Ativado
+      </span>
+      <h2 class="text-5xl md:text-7xl title-font tracking-widest mb-2 text-zinc-200">WELCOME TO</h2>
+      <h1 class="text-6xl md:text-8xl title-font text-red-600 mb-6 drop-shadow-[0_0_25px_rgba(220,38,38,0.8)]">HAWKINS</h1>
+      <p class="text-xl md:text-2xl text-zinc-300 italic mb-10 font-serif">“Friends don’t lie.”</p>
+      <a href="#galeria" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 px-8 py-4 text-lg font-bold rounded-xl transition shadow-[0_0_20px_rgba(220,38,38,0.4)] hover:shadow-[0_0_30px_rgba(220,38,38,0.8)]">
+        Explorar o Universo <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="py-24 bg-zinc-950 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl title-font text-center mb-16 text-red-600">Sobre a Série</h2>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6 text-zinc-300 text-lg leading-relaxed">
+          <p class="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800">
+            Stranger Things é uma obra-prima de terror, drama e ficção científica criada pelos irmãos Duffer.
+            Ambientada nos anos 80, a série acompanha um grupo de jovens que se depara com forças sobrenaturais,
+            conpirações governamentais e o aterrorizante Mundo Invertido.
+          </p>
+          <p class="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800">
+            Repleta de referências nostálgicas a clássicos do cinema, a produção conquistou o mundo com sua atmosfera única.
+          </p>
+        </div>
+        <div class="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-3xl border border-red-900/50 shadow-2xl relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 text-red-950/20 text-9xl font-bold select-none pointer-events-none">84</div>
+          <h3 class="text-2xl font-bold mb-6 text-red-500 flex items-center gap-3">
+            <i class="fas fa-info-circle"></i> Ficha Técnica
+          </h3>
+          <ul class="space-y-4 text-zinc-300">
+            <li class="flex justify-between border-b border-zinc-800 pb-2"><span>Criadores:</span> <strong class="text-white">Matt & Ross Duffer</strong></li>
+            <li class="flex justify-between border-b border-zinc-800 pb-2"><span>Plataforma:</span> <strong class="text-white">Netflix</strong></li>
+            <li class="flex justify-between border-b border-zinc-800 pb-2"><span>Temporadas:</span> <strong class="text-white">5</strong></li>
+            <li class="flex justify-between border-b border-zinc-800 pb-2"><span>Ano de estreia:</span> <strong class="text-white">2016</strong></li>
+            <li class="flex justify-between"><span>Localização:</span> <strong class="text-white">Hawkins</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAGENS PRINCIPAIS -->
+  <section id="personagens" class="py-24 bg-black/80 border-y border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl title-font text-center mb-4 text-red-600">Personagens Principais</h2>
+      <p class="text-center text-zinc-400 mb-16">Clique em qualquer personagem para descobrir mais detalhes.</p>
+     
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+
+        <div class="character-card bg-zinc-900/90 p-4 rounded-2xl border border-zinc-800 text-center cursor-pointer group"
+             onclick="showModal('Eleven (El)', 'https://i.pinimg.com/736x/c3/07/9e/c3079e78731eff352cdddb104ba7ab7e.jpg', 'Eleven, também chamada de El, possui poderosos poderes telecinéticos. Fugiu do Laboratório Hawkins e se tornou uma das personagens mais importantes da série.')">
+          <div class="overflow-hidden rounded-xl mb-4 h-60">
+            <img src="https://i.pinimg.com/736x/7e/43/23/7e43230e462dcb0231e43a403f039bbd.jpg" class="w-full h-full object-cover" alt="Eleven">
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-red-500 transition">Eleven</h3>
+          <p class="text-zinc-400 text-xs mt-1">Poderes telecinéticos</p>
+        </div>
+
+        <div class="character-card bg-zinc-900/90 p-4 rounded-2xl border border-zinc-800 text-center cursor-pointer group"
+             onclick="showModal('Mike Wheeler', 'https://i.pinimg.com/736x/b8/38/6b/b8386bd01dcbf392c295ff49571484ef.jpg', 'Líder do grupo de amigos. Inteligente, leal e apaixonado por Eleven desde o primeiro momento.')">
+          <div class="overflow-hidden rounded-xl mb-4 h-60">
+            <img src="https://i.pinimg.com/736x/9d/b2/4b/9db24b9c6a98120e61a3398b4da4c08e.jpg" class="w-full h-full object-cover" alt="Mike Wheeler">
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-red-500 transition">Mike Wheeler</h3>
+          <p class="text-zinc-400 text-xs mt-1">O Estrategista</p>
+        </div>
+
+        <div class="character-card bg-zinc-900/90 p-4 rounded-2xl border border-zinc-800 text-center cursor-pointer group"
+             onclick="showModal('Dustin Henderson', 'https://i.pinimg.com/736x/f8/db/1e/f8db1e7e9f6fd66690e3bd9c85dcd8bc.jpg', 'O mais engraçado e carismático do grupo. Conhecido por sua inteligência e amor por animais exóticos.')">
+          <div class="overflow-hidden rounded-xl mb-4 h-60">
+            <img src="https://i.pinimg.com/736x/b0/fc/ea/b0fcea8873a9e9a430214bcb0aa6c554.jpg" class="w-full h-full object-cover" alt="Dustin Henderson">
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-red-500 transition">Dustin Henderson</h3>
+          <p class="text-zinc-400 text-xs mt-1">O Cientista</p>
+        </div>
+
+        <div class="character-card bg-zinc-900/90 p-4 rounded-2xl border border-zinc-800 text-center cursor-pointer group"
+             onclick="showModal('Lucas Sinclair', 'https://i.pinimg.com/736x/a1/23/e5/a123e545068c8b805a98268779457a82.jpg', 'O mais realista do grupo. Excelente em arremessos e grande amigo de todos.')">
+          <div class="overflow-hidden rounded-xl mb-4 h-60">
+            <img src="https://i.pinimg.com/736x/ab/86/96/ab8696afb71321f3222b2883721d240f.jpg" class="w-full h-full object-cover" alt="Lucas Sinclair">
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-red-500 transition">Lucas Sinclair</h3>
+          <p class="text-zinc-400 text-xs mt-1">O Protetor</p>
+        </div>
+
+        <div class="character-card bg-zinc-900/90 p-4 rounded-2xl border border-zinc-800 text-center cursor-pointer group"
+             onclick="showModal('Will Byers', 'https://i.pinimg.com/736x/a7/79/2e/a7792ecfc5301fcb90e94012093b9335.jpg', 'A primeira vítima do Mundo Invertido. Sensível, artista e possui forte conexão com o Upside Down.')">
+          <div class="overflow-hidden rounded-xl mb-4 h-60">
+            <img src="https://i.pinimg.com/736x/9d/b2/4b/9db24b9c6a98120e61a3398b4da4c08e.jpg" class="w-full h-full object-cover" alt="Will Byers">
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-red-500 transition">Will Byers</h3>
+          <p class="text-zinc-400 text-xs mt-1">Ligado ao Upside Down</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MEUS FAVORITOS -->
+  <section id="favoritos" class="py-24 bg-zinc-950">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl title-font text-center mb-4 text-red-600">Personagens Favoritos</h2>
+      <p class="text-center text-zinc-400 mb-16 max-w-xl mx-auto">
+        Aqueles que roubam a cena e deixam o coração acelerado em cada temporada.
+      </p>
+     
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+
+        <div class="character-card bg-gradient-to-b from-zinc-900 to-zinc-950 p-6 rounded-3xl border border-red-900/40 text-center cursor-pointer group"
+             onclick="showModal('Eleven (011)', 'https://i.pinimg.com/1200x/6f/7a/6c/6f7a6c821e4042f37209621665d54b26.jpg', 'Minha favorita absoluta! Sua força, coragem e evolução ao longo da série são incríveis.')">
+          <div class="overflow-hidden rounded-2xl mb-6 h-72">
+            <img src="https://i.pinimg.com/736x/7e/43/23/7e43230e462dcb0231e43a403f039bbd.jpg" class="w-full h-full object-cover" alt="Eleven">
+          </div>
+          <h3 class="text-2xl font-bold text-red-500">Eleven (011)</h3>
+          <p class="text-zinc-400 text-sm mt-2">A mais poderosa de Hawkins!</p>
+        </div>
+
+        <div class="character-card bg-gradient-to-b from-zinc-900 to-zinc-950 p-6 rounded-3xl border border-red-900/40 text-center cursor-pointer group"
+             onclick="showModal('Max Mayfield', 'https://i.pinimg.com/736x/22/38/dc/2238dc5572577f5534fbd43c2fb012d2.jpg', 'Rainha do skate! Forte, sarcástica, corajosa e uma das personagens mais marcantes.')">
+          <div class="overflow-hidden rounded-2xl mb-6 h-72">
+            <img src="https://i.pinimg.com/1200x/f6/13/c2/f613c21bbc56dc4c2a548108d38b518d.jpg" class="w-full h-full object-cover" alt="Max Mayfield">
+          </div>
+          <h3 class="text-2xl font-bold text-red-500">Max Mayfield</h3>
+          <p class="text-zinc-400 text-sm mt-2">A rainha do skate e da coragem!</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPORADAS -->
+  <section id="temporadas" class="py-24 bg-black border-y border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl title-font text-center mb-16 text-red-600">Temporadas</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="season-card bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 relative overflow-hidden group">
+          <div class="absolute right-4 top-4 text-7xl font-bold text-zinc-800/40 group-hover:text-red-950/40 transition">01</div>
+          <h3 class="text-2xl font-bold mb-1 text-white">Temporada 1</h3>
+          <p class="text-red-500 text-sm font-semibold mb-4">15 de Julho de 2016</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">O desaparecimento misterioso de Will Byers marca o início de tudo na pacata Hawkins.</p>
+        </div>
+
+        <div class="season-card bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 relative overflow-hidden group">
+          <div class="absolute right-4 top-4 text-7xl font-bold text-zinc-800/40 group-hover:text-red-950/40 transition">02</div>
+          <h3 class="text-2xl font-bold mb-1 text-white">Temporada 2</h3>
+          <p class="text-red-500 text-sm font-semibold mb-4">27 de Outubro de 2017</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">Um novo mal, muito maior e sombrio, ameaça a cidade direto do Mundo Invertido.</p>
+        </div>
+
+        <div class="season-card bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 relative overflow-hidden group">
+          <div class="absolute right-4 top-4 text-7xl font-bold text-zinc-800/40 group-hover:text-red-950/40 transition">03</div>
+          <h3 class="text-2xl font-bold mb-1 text-white">Temporada 3</h3>
+          <p class="text-red-500 text-sm font-semibold mb-4">4 de Julho de 2019</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">O Starcourt Mall abre as portas enquanto o Devorador de Mentes encontra novos hospedeiros.</p>
+        </div>
+
+        <div class="season-card bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 relative overflow-hidden group">
+          <div class="absolute right-4 top-4 text-7xl font-bold text-zinc-800/40 group-hover:text-red-950/40 transition">04</div>
+          <h3 class="text-2xl font-bold mb-1 text-white">Temporada 4</h3>
+          <p class="text-red-500 text-sm font-semibold mb-4">2022</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">Vecna desperta das profundezas, aterrorizando os moradores com traumas do passado.</p>
+        </div>
+
+        <div class="season-card bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 relative overflow-hidden group md:col-span-2 lg:col-span-1">
+          <div class="absolute right-4 top-4 text-7xl font-bold text-zinc-800/40 group-hover:text-red-950/40 transition">05</div>
+          <h3 class="text-2xl font-bold mb-1 text-white">Temporada 5</h3>
+          <p class="text-red-500 text-sm font-semibold mb-4">2025</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">A batalha final e definitiva para salvar Hawkins e fechar o Mundo Invertido para sempre.</p>
+        </div>
+
+        <div class="season-card bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 relative overflow-hidden group md:col-span-2 lg:col-span-1">
+          <div class="absolute right-4 top-4 text-7xl font-bold text-zinc-800/40 group-hover:text-red-950/40 transition">06</div>
+          <h3 class="text-2xl font-bold mb-1 text-white">Stranger Things Tales From '85</h3>
+          <p class="text-red-500 text-sm font-semibold mb-4">2026</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">A trama acompanha o grupo de Hawkins lidando com resquícios do Mundo Invertido.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TRILHA SONORA -->
+  <section id="trilha" class="py-24 bg-zinc-950">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl title-font text-center mb-4 text-red-600">Trilha Sonora</h2>
+      <p class="text-center text-zinc-400 mb-16 text-lg">Os hinos dos anos 80 que salvaram vidas e marcaram época 🔥</p>
+     
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="song-card bg-zinc-900/80 p-5 rounded-3xl border border-zinc-800 group">
+          <div class="relative overflow-hidden rounded-2xl mb-4 h-48">
+            <img src="https://i.pinimg.com/1200x/7b/b1/36/7bb136c08e1d3bf1e6b1807d4a5266a3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Running Up That Hill">
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <a href="https://www.youtube.com/watch?v=wp43OdtAAkM" target="_blank" class="bg-red-600 hover:bg-red-700 px-6 py-2.5 rounded-full flex items-center gap-2 text-sm font-bold shadow-lg">
+                <i class="fas fa-play"></i> OUVIR AGORA
+              </a>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">Running Up That Hill</h3>
+          <p class="text-red-500 text-sm">Kate Bush</p>
+          <p class="text-xs text-zinc-500 mt-1">Temporada 4 • O hino da Max</p>
+        </div>
+
+        <div class="song-card bg-zinc-900/80 p-5 rounded-3xl border border-zinc-800 group">
+          <div class="relative overflow-hidden rounded-2xl mb-4 h-48">
+            <img src="https://i.pinimg.com/1200x/e7/94/ae/e794aeb786b58e87c2c38654015f4b48.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Master of Puppets">
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <a href="https://youtu.be/E0ozmU9cJDg?si=wn2ITfCppkPR1U7X" target="_blank" class="bg-red-600 hover:bg-red-700 px-6 py-2.5 rounded-full flex items-center gap-2 text-sm font-bold shadow-lg">
+                <i class="fas fa-play"></i> OUVIR AGORA
+              </a>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">Master of Puppets</h3>
+          <p class="text-red-500 text-sm">Metallica</p>
+          <p class="text-xs text-zinc-500 mt-1">Temporada 4 • O solo do Eddie</p>
+        </div>
+
+        <div class="song-card bg-zinc-900/80 p-5 rounded-3xl border border-zinc-800 group">
+          <div class="relative overflow-hidden rounded-2xl mb-4 h-48">
+            <img src="https://i.pinimg.com/1200x/0c/70/aa/0c70aa24375bf019e036c667962b91f6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Should I Stay or Should I Go">
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <a href="https://youtu.be/xMaE6toi4mk?si=DmZTCP1cET2XoVlX" target="_blank" class="bg-red-600 hover:bg-red-700 px-6 py-2.5 rounded-full flex items-center gap-2 text-sm font-bold shadow-lg">
+                <i class="fas fa-play"></i> OUVIR AGORA
+              </a>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">Should I Stay or Should I Go</h3>
+          <p class="text-red-500 text-sm">The Clash</p>
+          <p class="text-xs text-zinc-500 mt-1">Temporada 1 & 4</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria" class="py-24 bg-black border-t border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl title-font text-center mb-16 text-red-600">Galeria & Criaturas</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+
+        <div class="gallery-item bg-zinc-900 p-3 rounded-2xl border border-zinc-800 cursor-pointer group" onclick="showModal('Demogorgon', 'https://i.pinimg.com/736x/06/c3/73/06c373e3be921ca483a384b9aa021333.jpg', 'O Demogorgon é o primeiro monstro do Mundo Invertido mostrado na série.')">
+          <div class="overflow-hidden rounded-xl h-56 mb-3">
+            <img src="https://i.pinimg.com/736x/06/c3/73/06c373e3be921ca483a384b9aa021333.jpg" class="w-full h-full object-cover" alt="Demogorgon">
+          </div>
+          <p class="text-center text-red-500 font-bold tracking-wider text-sm">DEMOGORGON</p>
+        </div>
+
+        <div class="gallery-item bg-zinc-900 p-3 rounded-2xl border border-zinc-800 cursor-pointer group" onclick="showModal('Devorador de Mentes', 'https://i.pinimg.com/736x/1a/cc/81/1acc81e1b652b62224aae3500d6fce15.jpg', 'O Devorador de Mentes (Mind Flayer).')">
+          <div class="overflow-hidden rounded-xl h-56 mb-3">
+            <img src="https://i.pinimg.com/736x/1a/cc/81/1acc81e1b652b62224aae3500d6fce15.jpg" class="w-full h-full object-cover" alt="Devorador de Mentes">
+          </div>
+          <p class="text-center text-red-500 font-bold tracking-wider text-sm">DEVORADOR DE MENTES</p>
+        </div>
+
+        <div class="gallery-item bg-zinc-900 p-3 rounded-2xl border border-zinc-800 cursor-pointer group" onclick="showModal('Mundo Invertido', 'https://static.wikia.nocookie.net/strangerthings/images/9/91/Mundo_inv.png/revision/latest?cb=20220704000156&path-prefix=pt-br', 'O Mundo Invertido (Upside Down).')">
+          <div class="overflow-hidden rounded-xl h-56 mb-3">
+            <img src="https://static.wikia.nocookie.net/strangerthings/images/9/91/Mundo_inv.png/revision/latest?cb=20220704000156&path-prefix=pt-br" class="w-full h-full object-cover" alt="Mundo Invertido">
+          </div>
+          <p class="text-center text-red-500 font-bold tracking-wider text-sm">MUNDO INVERTIDO</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-zinc-950 py-12 border-t border-red-900/40 text-center">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-2xl title-font text-red-600 mb-2">STRANGER THINGS</p>
+      <p class="text-zinc-400 text-sm">Fan Page feita com ❤️ por um fã</p>
+      <p class="text-xs text-zinc-600 mt-6">© 2026 | Todos os direitos de Stranger Things pertencem à Netflix</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm items-center justify-center z-[100] p-4">
+    <div class="modal bg-zinc-900 border border-red-900/50 rounded-3xl max-w-md w-full overflow-hidden shadow-[0_0_50px_rgba(220,38,38,0.3)]">
+      <div class="relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/60 hover:bg-red-600 w-10 h-10 rounded-full text-xl text-white flex items-center justify-center z-10 transition">✕</button>
+        <img id="modal-image" class="w-full h-72 object-cover" alt="">
+      </div>
+      <div class="p-8">
+        <h3 id="modal-name" class="text-3xl font-bold text-red-500 mb-3"></h3>
+        <p id="modal-description" class="text-zinc-300 leading-relaxed text-base"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showModal(name, image, description) {
+      document.getElementById('modal-image').src = image;
+      document.getElementById('modal-name').textContent = name;
+      document.getElementById('modal-description').textContent = description;
+     
+      const modal = document.getElementById('modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+
+</body>
+</html>
